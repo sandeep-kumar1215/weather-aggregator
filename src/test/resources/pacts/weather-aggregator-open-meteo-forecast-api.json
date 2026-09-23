@@ -1,0 +1,95 @@
+{
+  "consumer": {
+    "name": "weather-aggregator"
+  },
+  "interactions": [
+    {
+      "description": "a current weather request for Timisoara's coordinates",
+      "key": "46098eb",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "Open-Meteo has a current observation for the given coordinates"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/v1/forecast",
+        "query": {
+          "current_weather": [
+            "true"
+          ],
+          "latitude": [
+            "45.75372"
+          ],
+          "longitude": [
+            "21.22571"
+          ],
+          "wind_speed_unit": [
+            "kmh"
+          ]
+        }
+      },
+      "response": {
+        "body": {
+          "content": {
+            "current_weather": {
+              "temperature": 22.4,
+              "weathercode": 3,
+              "windspeed": 14.2
+            }
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.current_weather.temperature": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "number"
+                }
+              ]
+            },
+            "$.current_weather.weathercode": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "integer"
+                }
+              ]
+            },
+            "$.current_weather.windspeed": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "number"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.7.5"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "open-meteo-forecast-api"
+  }
+}

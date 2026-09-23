@@ -1,0 +1,151 @@
+{
+  "consumer": {
+    "name": "weather-aggregator"
+  },
+  "interactions": [
+    {
+      "description": "a geocoding search for an unknown city",
+      "key": "5807fc1",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "no city matches the search term"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/v1/search",
+        "query": {
+          "count": [
+            "1"
+          ],
+          "format": [
+            "json"
+          ],
+          "language": [
+            "en"
+          ],
+          "name": [
+            "Nowhereville"
+          ]
+        }
+      },
+      "response": {
+        "body": {
+          "content": {
+
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "status": 200
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
+    },
+    {
+      "description": "a geocoding search for Timisoara",
+      "key": "2b66c700",
+      "pending": false,
+      "providerStates": [
+        {
+          "name": "the city Timisoara is known to the geocoder"
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "path": "/v1/search",
+        "query": {
+          "count": [
+            "1"
+          ],
+          "format": [
+            "json"
+          ],
+          "language": [
+            "en"
+          ],
+          "name": [
+            "Timisoara"
+          ]
+        }
+      },
+      "response": {
+        "body": {
+          "content": {
+            "results": [
+              {
+                "latitude": 45.75372,
+                "longitude": 21.22571,
+                "name": "Timi\u0219oara"
+              }
+            ]
+          },
+          "contentType": "application/json",
+          "encoded": false
+        },
+        "headers": {
+          "Content-Type": [
+            "application/json"
+          ]
+        },
+        "matchingRules": {
+          "body": {
+            "$.results": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type",
+                  "min": 1
+                }
+              ]
+            },
+            "$.results[*].latitude": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "number"
+                }
+              ]
+            },
+            "$.results[*].longitude": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "number"
+                }
+              ]
+            },
+            "$.results[*].name": {
+              "combine": "AND",
+              "matchers": [
+                {
+                  "match": "type"
+                }
+              ]
+            }
+          }
+        },
+        "status": 200
+      },
+      "transport": "http",
+      "type": "Synchronous/HTTP"
+    }
+  ],
+  "metadata": {
+    "pact-jvm": {
+      "version": "4.7.5"
+    },
+    "pactSpecification": {
+      "version": "4.0"
+    }
+  },
+  "provider": {
+    "name": "open-meteo-geocoding-api"
+  }
+}

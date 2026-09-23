@@ -1,0 +1,16 @@
+# Build output
+target/
+frontend/dist/
+frontend/node_modules/
+
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+
+# OS / misc
+.DS_Store
+Thumbs.db
+*.log
+

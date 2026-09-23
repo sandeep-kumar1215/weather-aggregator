@@ -1,0 +1,7 @@
+# Normalise line endings in the repo so generated files (e.g. the pact files)
+# are byte-identical whether they were written on Windows or in CI on Linux.
+* text=auto eol=lf
+mvnw text eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.jar binary
