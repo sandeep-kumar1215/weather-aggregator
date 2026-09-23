@@ -18,6 +18,9 @@ jobs:
           java-version: '21'
           cache: maven
 
+      - name: Make mvnw executable
+        run: chmod +x mvnw
+
       # One command runs every suite: unit, Pact (consumer + provider), Testcontainers
       # integration, WireMock component, Cucumber BDD, and the React tests.
       # Docker is available on ubuntu-latest, which Testcontainers needs.
